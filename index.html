@@ -2,274 +2,379 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Painel Indicativo - URE</title>
+<title>Painel Indicativo - URE Caieiras</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-box-sizing:border-box;
-font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+:root {
+  --primary-dark: #0a2540;
+  --accent-blue: #0056b3;
+  --accent-gold: #f59e0b;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --radius: 20px;
 }
 
-body{
-margin:0;
-height:100vh;
-background:radial-gradient(circle at top,#0a2540,#071a2e);
-display:flex;
-align-items:center;
-justify-content:center;
+* {
+  box-sizing: border-box;
+  font-family: 'Montserrat', "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
-.panel{
-width:94%;
-height:90%;
-display:grid;
-grid-template-rows:2fr 1fr;
-gap:30px;
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f2b48 0%, #071426 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: var(--text-main);
 }
 
-.top{
-display:grid;
-grid-template-columns:2.2fr 1.2fr;
-gap:36px;
+.panel-container {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.box{
-border-radius:26px;
-padding:36px;
-position:relative;
-background:linear-gradient(180deg,#ffffff,#f1f6fc);
-box-shadow:
-0 20px 50px rgba(0,0,0,0.35),
-inset 0 0 0 6px #0a3d66;
+/* CABEÇALHO DE BOAS-VINDAS */
+.header {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-.left-box{
-background:linear-gradient(180deg,#ffffff,#eef5ff);
+.header h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
 }
 
-.right-box{
-background:linear-gradient(180deg,#0a3d66,#0e4f85);
-color:white;
+.header p {
+  font-size: 1rem;
+  color: #94a3b8;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 4px;
 }
 
-.bottom-box{
-background:linear-gradient(180deg,#e0f7fa,#b2ebf2);
+/* LAYOUT PRINCIPAL */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
 }
 
-/* TITULOS */
-
-.title{
-font-size:42px;
-font-weight:900;
-text-align:center;
-margin:50px 0 25px;
-text-transform:uppercase;
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
-.floor{
-font-size:32px;
-font-weight:900;
-margin:16px 0;
-text-align:center;
-padding:8px;
-border-radius:10px;
-background:linear-gradient(90deg,#1e88e5,#1565c0);
-color:white;
+/* CARD HEADER */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
 }
 
-.section{
-font-size:28px;
-text-align:center;
-margin:6px 0;
-font-weight:700;
-color:#0a3d66;
+.card-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.right-box .section{
-color:white;
+.arrow-icon {
+  font-size: 2.2rem;
+  display: inline-block;
 }
 
-.obs{
-font-size:20px;
-text-align:center;
-color:#555;
-margin-bottom:10px;
+.arrow-left-anim {
+  animation: bounceLeft 2s infinite;
+  color: #0284c7;
 }
 
-/* DESTAQUE DIREITA */
-
-.highlight{
-margin-top:40px;
-padding:24px;
-font-size:34px;
-font-weight:900;
-background:linear-gradient(135deg,#ffca28,#ffb300);
-border-radius:18px;
-color:#3e2723;
-text-align:center;
+.arrow-right-anim {
+  animation: bounceRight 2s infinite;
+  color: #d97706;
 }
 
-/* SETAS */
-
-.arrow-left,
-.arrow-right{
-font-size:120px;
-position:absolute;
-top:10px;
-animation:arrowMove 2s infinite;
+.arrow-down-anim {
+  animation: bounceDown 2s infinite;
+  color: #0d9488;
 }
 
-.arrow-left{
-left:25px;
-color:#0a3d66;
+/* SEÇÃO ESQUERDA - ANDARES */
+.floors-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.arrow-right{
-right:25px;
-color:white;
+.floor-block {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 16px;
+  border-left: 5px solid #0284c7;
+}
+
+.floor-tag {
+  display: inline-block;
+  background: #0284c7;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.sectors-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+}
+
+.sector-item {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sector-item::before {
+  content: "•";
+  color: #0284c7;
+  font-size: 1.4rem;
+}
+
+/* SEÇÃO DIREITA - GABINETE & ASSESSORIA */
+.right-card {
+  background: linear-gradient(145deg, #ffffff 0%, #fef3c7 100%);
+  border-left: 6px solid #f59e0b;
+}
+
+.highlight-box {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  text-align: center;
+}
+
+.highlight-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #78350f;
+  text-transform: uppercase;
+}
+
+.highlight-sub {
+  font-size: 0.85rem;
+  color: #b45309;
+  font-weight: 600;
+  margin-top: 4px;
 }
 
 /* BLOCO B */
-
-.bloco-container{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:40px;
-margin-top:10px;
+.bottom-card {
+  background: linear-gradient(145deg, #ffffff 0%, #ccfbf1 100%);
+  border-left: 6px solid #0d9488;
 }
 
-.arrow-down-side{
-font-size:80px;
-color:#004d40;
-animation:arrowDown 2s infinite;
+.bloco-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  text-align: center;
+  padding: 10px 0;
 }
 
-.bloco-text{
-text-align:center;
+.bloco-info h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #115e59;
 }
 
-.bloco-title{
-font-size:40px;
-font-weight:900;
-color:#004d40;
+.bloco-info p {
+  font-size: 0.9rem;
+  color: #0f766e;
+  font-weight: 600;
+  margin-bottom: 12px;
 }
 
-.bloco-section{
-font-size:28px;
-margin-top:8px;
-font-weight:700;
+.bloco-sectors {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bloco-badge {
+  background: #ffffff;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  color: #134e4a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  font-size: 1.05rem;
 }
 
 /* ANIMAÇÕES */
-
-@keyframes arrowMove{
-0%{transform:translateX(0)}
-50%{transform:translateX(15px)}
-100%{transform:translateX(0)}
+@keyframes bounceLeft {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-8px); }
 }
 
-@keyframes arrowDown{
-0%{transform:translateY(0)}
-50%{transform:translateY(12px)}
-100%{transform:translateY(0)}
+@keyframes bounceRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
 }
 
-/* RESPONSIVO TV MENOR */
-
-@media (max-height:900px){
-
-.title{font-size:36px;}
-.section{font-size:24px;}
-.floor{font-size:28px;}
-.highlight{font-size:28px;}
-
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
 }
 
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  .sectors-list {
+    grid-template-columns: 1fr;
+  }
+  .header h1 {
+    font-size: 1.4rem;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="panel">
+<div class="panel-container">
 
-<!-- PAINEIS SUPERIORES -->
+  <!-- CABEÇALHO DA UNIDADE -->
+  <header class="header">
+    <h1>Unidade Regional de Ensino de Caieiras</h1>
+    <p>Painel de Localização e Orientação</p>
+  </header>
 
-<div class="top">
+  <!-- SEÇÕES SUPERIORES -->
+  <div class="main-grid">
 
-<!-- ESQUERDA -->
+    <!-- ÁREA ESQUERDA -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" style="color: #0284c7;">
+          <span class="arrow-icon arrow-left-anim">⬅</span> À Esquerda
+        </div>
+      </div>
 
-<div class="box left-box">
+      <div class="floors-container">
+        <!-- TÉRREO -->
+        <div class="floor-block">
+          <span class="floor-tag">Térreo</span>
+          <div class="sectors-list">
+            <div class="sector-item">Vida Escolar e Matrícula <span style="font-size:0.85rem; color:#64748b;">(Guichê 1)</span></div>
+            <div class="sector-item">Plantão da Supervisão <span style="font-size:0.85rem; color:#64748b;">(Guichê 2)</span></div>
+            <div class="sector-item">Pagamento</div>
+            <div class="sector-item">Administração Pessoal</div>
+          </div>
+        </div>
 
-<div class="arrow-left">⬅</div>
+        <!-- 1º ANDAR -->
+        <div class="floor-block" style="border-left-color: #0369a1;">
+          <span class="floor-tag" style="background: #0369a1;">1º Andar</span>
+          <div class="sectors-list">
+            <div class="sector-item">Tecnologia</div>
+            <div class="sector-item">Compras</div>
+            <div class="sector-item">Finanças</div>
+            <div class="sector-item">Obras / Administração</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-<div class="title">À Esquerda</div>
+    <!-- ÁREA DIREITA -->
+    <div class="card right-card">
+      <div class="card-header">
+        <div class="card-title" style="color: #b45309;">
+          À Direita
+        </div>
+        <span class="arrow-icon arrow-right-anim">➡</span>
+      </div>
 
-<div class="floor">Térreo</div>
+      <div style="display: flex; flex-direction: column; justify-content: center; flex: 1;">
+        <!-- GABINETE -->
+        <div class="highlight-box">
+          <div class="highlight-title">Gabinete do Dirigente</div>
+          <div class="highlight-sub">Coordenador Geral</div>
+        </div>
 
-<div class="section">Vida Escolar e Matrícula(Guichê 1)</div>
-<div class="section">Plantão da Supervisão(Guichê 2)</div>
-<div class="section">Pagamento</div>
-<div class="section">Administração Pessoal</div>
+        <!-- ASSESSORIA TÉCNICA -->
+        <div class="highlight-box" style="border-color: rgba(180, 83, 9, 0.3);">
+          <div class="highlight-title" style="color: #92400e;">Assessoria Técnica</div>
+          <div class="highlight-sub">Apoio Especializado</div>
+        </div>
+      </div>
+    </div>
 
-<div class="floor">1º Andar</div>
+  </div>
 
-<div class="section">Tecnologia</div>
-<div class="section">Compras</div>
-<div class="section">Finanças</div>
-<div class="section">Obras / Administração</div>
+  <!-- BLOCO B -->
+  <div class="card bottom-card">
+    <div class="bloco-content">
+      <span class="arrow-icon arrow-down-anim">⬇</span>
+      
+      <div class="bloco-info">
+        <h3>Prédio BLOCO B</h3>
+        <p>(Acesso descendo as escadas)</p>
+        
+        <div class="bloco-sectors">
+          <div class="bloco-badge">Equipe de Supervisão de Ensino</div>
+          <div class="bloco-badge">Equipe Especialista em Currículo</div>
+        </div>
+      </div>
 
-</div>
-
-<!-- DIREITA -->
-
-<div class="box right-box">
-
-<div class="arrow-right">➡</div>
-
-<div class="title">À Direita</div>
-
-<div class="highlight">
-Gabinete da Dirigente
-</div>
-
-</div>
-
-</div>
-
-<!-- BLOCO B -->
-
-<div class="box bottom-box">
-
-<div class="bloco-container">
-
-<div class="arrow-down-side">⬇</div>
-
-<div class="bloco-text">
-
-<div class="bloco-title">
-Prédio BLOCO B
-</div>
-
-<div class="obs">(Descendo as escadas)</div>
-
-<div class="bloco-section">
-Equipe de Supervisão de Ensino
-</div>
-
-<div class="bloco-section">
-Equipe Especialista em Currículo
-</div>
-
-</div>
-
-<div class="arrow-down-side">⬇</div>
-
-</div>
-
-</div>
+      <span class="arrow-icon arrow-down-anim">⬇</span>
+    </div>
+  </div>
 
 </div>
 
